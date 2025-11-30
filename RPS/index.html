@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Rock Paper Scissors</title>
+    <style>
+        :root{
+            --bg: #111;
+            --text: #fff;
+            --card: #1d1d1d;
+            --accent: #14bBa6;
+        }
+
+        body.light{
+             --bg: #f4f4f4;
+            --text: #000;
+            --card: #ffffff;
+            --accent: #2563eb;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            transition: 0.3s;
+        }
+
+        h1{
+            padding: 20px;
+        }
+
+        .toggle-theme{
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .game-box{
+            width: 85%;
+            max-width: 600px;
+            margin: 30px auto;
+            background: var(--card);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px #0005;
+        }
+
+        .player-box{
+            background: #222;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px;
+            color: white;
+        }
+
+        body.light .player-box{
+            background: #e8e8e8;
+            color: #000;
+        }
+
+        button{
+            padding: 12px 25px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        button:hover{
+            opacity: 0.9;
+        }
+
+        .rps-buttons button{
+            margin: 10px;
+            font-size: 22px;
+            padding: 12px 18px;
+        }
+    </style>
+</head>
+<body>
+    
+    <button class="toggle-theme" onclick="toggleTheme()">Toggle Dark/Light</button>
+    <h1>🎮Rock Paper Scissors</h1>
+
+    <div class="game-box">
+        <h2>🪨📃✂️ Rock Paper Scissors</h2>
+
+        <div class="rps-buttons">
+            <button onclick="playRPS('🪨')">🪨</button>
+            <button onclick="playRPS('📃')">📃</button>
+            <button onclick="playRPS('✂️')">✂️</button>
+        </div>
+
+        <p id="userChoice"></p>
+        <p id="compChoice"></p>
+        <h2 id="rpsResult"></h2>
+    </div>
+
+    <script>
+        function toggleTheme(){
+            document.body.classList.toggle("light");
+        }
+
+        function playRPS(user){
+            const choices = ["🪨", "📃" , "✂️"];
+            const comp = choices[Math.floor(Math.random() * 3)];
+
+            document.getElementById("userChoice").textContent = "You: " + user;
+            document.getElementById("compChoice").textContent = "Computer: " + comp;
+
+            if(user === comp){
+                document.getElementById("rpsResult").textContent = "Draw";
+            } else if (
+                (user === "🪨" && comp === "✂️") ||
+                (user === "📃" && comp === "🪨") ||
+                (user === "✂️" && comp === "📃")
+            ){
+                document.getElementById("rpsResult").textContent = "You Win";
+            } else{
+                document.getElementById("rpsResult").textContent = "You Lose"
+            }
+        }
+    </script>
+</body>
+</html>
